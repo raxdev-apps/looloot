@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic colour tokens. Components only use these, so both themes stay in sync. */
+:root {
+  --bg: #f2f5f0;
+  --bg-2: #e9eee8;
+  --surface: #ffffff;
+  --surface-2: #edf2ec;
+  --line: rgba(10, 40, 25, 0.1);
+  --ink: #0d1f17;
+  --muted: #5a6f64;
+  --money: #0e9f5c;
+  --money-2: #0a7d48;
+  --money-ink: #ffffff;
+  --gold: #b98410;
+  --danger: #d6453a;
+  --tile: rgba(10, 40, 25, 0.055);
+  --glow: rgba(14, 159, 92, 0.14);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 12px 32px -18px rgba(13, 31, 23, 0.35);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a1310;
+  --bg-2: #0e1a15;
+  --surface: #12211b;
+  --surface-2: #1a2d25;
+  --line: rgba(220, 255, 235, 0.08);
+  --ink: #ecf3ee;
+  --muted: #8fa69a;
+  --money: #3be08f;
+  --money-2: #1fbf72;
+  --money-ink: #04160d;
+  --gold: #f2c14e;
+  --danger: #ff6b5e;
+  --tile: rgba(220, 255, 235, 0.035);
+  --glow: rgba(59, 224, 143, 0.16);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 40px -24px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-money: var(--money);
+  --color-money-2: var(--money-2);
+  --color-money-ink: var(--money-ink);
+  --color-gold: var(--gold);
+  --color-danger: var(--danger);
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow-panel: var(--shadow);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  overflow-x: clip;
+}
+
+/* Porcelain tile grid, fading out towards the bottom. The bathroom, abstracted. */
+.tiles {
+  background-image:
+    radial-gradient(60rem 30rem at 50% -10%, var(--glow), transparent 70%),
+    linear-gradient(var(--tile) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tile) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    44px 44px,
+    44px 44px;
+  background-position:
+    0 0,
+    -1px -1px,
+    -1px -1px;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.btn-money {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--money) 92%, white) 0%, var(--money) 55%, var(--money-2) 100%);
+  color: var(--money-ink);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 10px 24px -10px color-mix(in oklab, var(--money) 70%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--money);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+input[type='range'] {
+  accent-color: var(--money);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Landing hero: falling coins, glowing stage, currency ribbon ---- */
+.coin-rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
+}
+.coin-rain span {
+  position: absolute;
+  top: -60px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #fff1b8, #f0c24b 45%, #a8700e);
+  color: #6b4500;
+  font-weight: 800;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.35),
+    0 8px 16px -8px rgba(0, 0, 0, 0.55);
+  animation: coin-fall linear infinite;
+}
+@keyframes coin-fall {
+  from {
+    transform: translateY(0) rotateY(0deg) rotate(-10deg);
+  }
+  to {
+    transform: translateY(820px) rotateY(720deg) rotate(25deg);
+  }
+}
+.stage-glow {
+  animation: stage-glow 4.5s ease-in-out infinite;
+}
+@keyframes stage-glow {
+  50% {
+    opacity: 0.65;
+    transform: scale(1.06);
+  }
+}
+.float-y {
+  animation: float-y 6s ease-in-out infinite;
+}
+@keyframes float-y {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coin-rain span,
+  .stage-glow,
+  .float-y,
+  .marquee {
+    animation: none !important;
+  }
+  .coin-rain span {
+    top: auto;
+    opacity: 0.5;
+  }
+}

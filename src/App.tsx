@@ -161,6 +161,11 @@ export default function App() {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.18 }}
               >
+                {route.tab === 'meter' && !(data.profile.monthlySalary > 0) && (
+                  <button onClick={() => setTab('profile')} className="mb-4 w-full rounded-2xl border border-gold bg-surface-2 px-4 py-3 text-left font-medium text-ink">
+                    {t('salaryMissing')}
+                  </button>
+                )}
                 {route.tab === 'meter' && <Meter openShop={() => setTab('shop')} />}
                 {route.tab === 'shop' && <Shop />}
                 {route.tab === 'stats' && <Stats />}

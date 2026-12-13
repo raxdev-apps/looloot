@@ -60,6 +60,7 @@ export function Landing({ openApp, hasProfile }: { openApp: () => void; hasProfi
             >
               {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
+            <span data-rx-slot />
             <button onClick={openApp} className="btn-money ml-1 hidden rounded-full px-4 py-2 text-sm font-bold sm:block">
               {t('openApp')}
             </button>
@@ -408,7 +409,7 @@ function DemoMeter() {
   const { t, locale, data } = useStore();
   const [currency, setCurrency] = useState(data.profile?.currency ?? 'EUR');
   const rate = CURRENCY_RATE[currency] ?? 1;
-  const [salary, setSalary] = useState(data.profile?.monthlySalary ?? demoSalary(currency));
+  const [salary, setSalary] = useState(data.profile?.monthlySalary || demoSalary(currency));
   const [opened] = useState(() => Date.now());
   const now = useNow(true, 50);
   const pay = useMemo(() => ({ monthlySalary: salary, hoursPerDay: 8, daysPerWeek: 5 }), [salary]);

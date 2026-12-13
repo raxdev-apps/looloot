@@ -1,5 +1,5 @@
 /* LooLoot v1.0.0 service worker by RAXDEV: offline app shell + runtime caching. Hand-written, no build plugin needed. */
-const VERSION = 'looloot-v1.0.0';
+const VERSION = 'looloot-v1.0.1';
 // Paths are relative to this file, so the app works in a sub-folder (GitHub Pages).
 const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 
@@ -20,6 +20,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // RAXDEV Cloud in katalog vedno iz omrežja
+  if (url.pathname.startsWith('/assets/rx-cloud/') || url.pathname.startsWith('/assets/icons/') || url.pathname === '/catalog.json') return;
 
   // Pages: network first so updates arrive, cached shell when offline.
   if (req.mode === 'navigate') {

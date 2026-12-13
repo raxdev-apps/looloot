@@ -35,7 +35,15 @@
         document.documentElement.className = dark ? 'dark' : 'light';
       } catch (e) {}
     </script>
-  </head>
+  <!-- RAXDEV Cloud: ena Google prijava, meni aplikacij in shranjevanje v oblak (mora biti pred kodo aplikacije) -->
+<script src="/assets/rx-cloud/rx-cloud.js"></script>
+<script>if (window.RXCloud) RXCloud.init({ app: 'looloot', compact: true, size: 38, slot: '[data-rx-slot]', theme: 'bg',
+      keys: ['looloot:v1'],
+      // Mesečna plača nikoli ne zapusti naprave: v oblak gre 0, ob prenosu ostane krajevna vrednost.
+      pack: function (s) { try { var d = JSON.parse(s['looloot:v1']); if (d.profile) d.profile.monthlySalary = 0; return { 'looloot:v1': JSON.stringify(d) }; } catch (e) { return {}; } },
+      unpack: function (cloud, local) { try { var d = JSON.parse(cloud['looloot:v1']), l = JSON.parse(local['looloot:v1'] || '{}'); if (d.profile && l.profile) d.profile.monthlySalary = l.profile.monthlySalary || 0; return { 'looloot:v1': JSON.stringify(d) }; } catch (e) { return cloud; } },
+      isEmpty: function (s) { try { var d = JSON.parse(s['looloot:v1'] || '{}'); return !d.profile && !(d.sessions || []).length; } catch (e) { return false; } } });</script>
+</head>
   <body>
     <div id="root"></div>
     <noscript>LooLoot needs JavaScript to count your money.</noscript>

@@ -28,7 +28,7 @@ export function Profile() {
   const [inviteOpen, setInviteOpen] = useState(false);
 
   const [pay, setPay] = useState({
-    monthlySalary: String(profile.monthlySalary),
+    monthlySalary: profile.monthlySalary ? String(profile.monthlySalary) : '',
     hoursPerDay: String(profile.hoursPerDay),
     daysPerWeek: String(profile.daysPerWeek),
     currency: profile.currency,

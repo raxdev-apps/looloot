@@ -92,6 +92,7 @@ export function Meter({ openShop }: { openShop: () => void }) {
           <span className="num font-bold text-money">{formatMoney(ratePerMinute(profile), profile.currency, locale)}</span>
           <span className="text-muted"> / min</span>
         </div>
+        <span data-rx-slot />
       </header>
 
       <button onClick={openShop} className="panel flex items-center gap-3 rounded-3xl px-4 py-3 text-left">

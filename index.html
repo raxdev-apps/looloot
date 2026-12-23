@@ -37,12 +37,13 @@
     </script>
   <!-- RAXDEV Cloud: ena Google prijava, meni aplikacij in shranjevanje v oblak (mora biti pred kodo aplikacije) -->
 <script src="/assets/rx-cloud/rx-cloud.js"></script>
+<script src="/assets/rx-cloud/rx-shop.js?v=1.2"></script>
 <script>if (window.RXCloud) RXCloud.init({ app: 'looloot', compact: true, size: 38, slot: '[data-rx-slot]', theme: 'bg',
-      keys: ['looloot:v1'],
+      keys: ['looloot:v1', 'looloot_rx1'],
       // Mesečna plača nikoli ne zapusti naprave: v oblak gre 0, ob prenosu ostane krajevna vrednost.
-      pack: function (s) { try { var d = JSON.parse(s['looloot:v1']); if (d.profile) d.profile.monthlySalary = 0; return { 'looloot:v1': JSON.stringify(d) }; } catch (e) { return {}; } },
-      unpack: function (cloud, local) { try { var d = JSON.parse(cloud['looloot:v1']), l = JSON.parse(local['looloot:v1'] || '{}'); if (d.profile && l.profile) d.profile.monthlySalary = l.profile.monthlySalary || 0; return { 'looloot:v1': JSON.stringify(d) }; } catch (e) { return cloud; } },
-      isEmpty: function (s) { try { var d = JSON.parse(s['looloot:v1'] || '{}'); return !d.profile && !(d.sessions || []).length; } catch (e) { return false; } } });</script>
+      pack: function (s) { try { var d = JSON.parse(s['looloot:v1']); if (d.profile) d.profile.monthlySalary = 0; var o = { 'looloot:v1': JSON.stringify(d) }; if (s['looloot_rx1']) o['looloot_rx1'] = s['looloot_rx1']; return o; } catch (e) { return {}; } },
+      unpack: function (cloud, local) { if (window.RXShop) cloud = RXShop.cloudJoin('looloot_rx1', cloud, local); try { var d = JSON.parse(cloud['looloot:v1']), l = JSON.parse(local['looloot:v1'] || '{}'); if (d.profile && l.profile) d.profile.monthlySalary = l.profile.monthlySalary || 0; return Object.assign({}, cloud, { 'looloot:v1': JSON.stringify(d) }); } catch (e) { return cloud; } },
+      isEmpty: function (s) { if (window.RXShop) RXShop.cloudSeen('looloot_rx1', s); try { var d = JSON.parse(s['looloot:v1'] || '{}'); return !d.profile && !(d.sessions || []).length; } catch (e) { return false; } } });</script>
 </head>
   <body>
     <div id="root"></div>

@@ -165,7 +165,7 @@ export function Meter({ openShop }: { openShop: () => void }) {
                   exit={{ opacity: 0, scale: 0.92 }}
                   className="flex flex-col items-center"
                 >
-                  <Toilet variant={equipped.id} className="w-32" />
+                  <Toilet mine variant={equipped.id} className="w-32" />
                   <div className="mt-2 font-display text-lg font-bold">{t('ready')}</div>
                   <div className="text-sm text-muted">{t('readyBody')}</div>
                 </motion.div>

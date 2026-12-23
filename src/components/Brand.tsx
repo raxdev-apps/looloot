@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useRx } from '../lib/rx';
 
 /** LooLoot app icon in the RAXDEV family style: solid rounded tile with a white line glyph. */
 export const BRAND_GREEN = '#0F8A55';
@@ -125,11 +126,17 @@ export function Toilet({
   variant = 'classic',
   className = '',
   crown = true,
+  mine = false,
 }: {
   variant?: ToiletVariant | string;
   className?: string;
   crown?: boolean;
+  /** igralčeva školjka: pokaže opremo iz trgovine RAXDEV */
+  mine?: boolean;
 }) {
+  const rx = useRx();
+  const neon = mine && rx.on('neon_obroba');
+  const crownFill = mine && rx.on('diamantna_krona') ? '#7dd3fc' : 'var(--gold)';
   const uid = useId().replace(/:/g, '');
   const id = (n: string) => `${n}${uid}`;
   const v = (['classic', 'turbo', 'marble', 'golden'].includes(variant) ? variant : 'classic') as ToiletVariant;
@@ -201,12 +208,18 @@ export function Toilet({
       {/* seat */}
       <rect x="32" y="108" width="128" height="10" rx="5" fill={P.seat} />
       <rect x="32" y="108" width="128" height="4" rx="2" fill="#fff" opacity="0.25" />
+      {neon && (
+        <g fill="none" stroke="#22d3ee">
+          <rect x="30" y="106" width="132" height="14" rx="7" strokeWidth="8" opacity="0.35" />
+          <rect x="30" y="106" width="132" height="14" rx="7" strokeWidth="3" />
+        </g>
+      )}
       {v === 'turbo' && <rect x="40" y="119" width="112" height="2.5" rx="1.25" fill="#38BDF8" opacity="0.9" />}
       {crown && (
         <g transform="translate(118 8)">
-          <path d="M2 26 L6 6 L15 16 L19 2 L23 16 L32 6 L36 26 Z" fill="var(--gold)" />
-          <rect x="2" y="24" width="34" height="6" rx="2" fill="var(--gold)" />
-          <circle cx="19" cy="2" r="2.5" fill="var(--gold)" />
+          <path d="M2 26 L6 6 L15 16 L19 2 L23 16 L32 6 L36 26 Z" fill={crownFill} />
+          <rect x="2" y="24" width="34" height="6" rx="2" fill={crownFill} />
+          <circle cx="19" cy="2" r="2.5" fill={crownFill} />
         </g>
       )}
       {crown && (

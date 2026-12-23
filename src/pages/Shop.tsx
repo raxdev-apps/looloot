@@ -4,10 +4,12 @@ import { useEffect, useState } from 'react';
 import { Toilet } from '../components/Brand';
 import { LEVEL_TITLES, LEVEL_XP, MAX_LEVEL, TOILETS, buyStatus, priceIn, type Toilet as ToiletItem } from '../lib/economy';
 import { formatMoney } from '../lib/format';
+import { openRx, useRx } from '../lib/rx';
 import { useStore } from '../state/store';
 
 export function Shop() {
   const { data, t, lang, locale, level, balance, actions, pushToast } = useStore();
+  const rx = useRx();
   const currency = data.profile!.currency;
   const owned = data.purchases.map((p) => p.id);
   const [confirm, setConfirm] = useState<string | null>(null);
@@ -159,6 +161,16 @@ export function Shop() {
       </ul>
 
       <p className="text-center text-xs text-muted">{t('walletNote')}</p>
+
+      {rx.ready && (
+        <button onClick={openRx} className="flex w-full items-center justify-between gap-3 rounded-[28px] border border-line p-4 text-left">
+          <span>
+            <span className="block font-display text-lg font-bold">💎 {lang === 'sl' ? 'RAXDEV trgovina' : 'RAXDEV shop'}</span>
+            <span className="block text-sm text-muted">mRX · RX · 💎</span>
+          </span>
+          <span className="rounded-full bg-surface-2 px-4 py-2.5 text-sm font-bold">{lang === 'sl' ? 'Odpri' : 'Open'}</span>
+        </button>
+      )}
     </div>
   );
 }

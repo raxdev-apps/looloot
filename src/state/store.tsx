@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ACHIEVEMENTS, newlyUnlocked, type AchievementContext } from '../lib/achievements';
 import {
   INVITE_BONUS_EUR,
+  MAX_LEVEL,
   SHARE_BONUS_EUR,
   buyStatus,
   levelFor,
@@ -13,6 +14,7 @@ import {
 } from '../lib/economy';
 import { localeFor, translator } from '../lib/i18n';
 import { ratePerSecond } from '../lib/salary';
+import { initRx, rxBig, rxEarn, takeBoost } from '../lib/rx';
 import { playCoin, playFanfare, playFlush, playPause, playStart } from '../lib/sound';
 import { STORAGE_KEY, defaultData, load, sanitize, save, uid, type AppData, type Profile, type Settings } from '../lib/storage';
 import {
@@ -107,6 +109,11 @@ function useStoreValue() {
     setTimeout(() => setToasts((list) => list.filter((x) => x.id !== id)), 4200);
   }, []);
 
+  // RAXDEV trgovina: jezik bere sproti, sporočila gredo v običajna obvestila
+  useEffect(() => {
+    initRx(() => dataRef.current.settings.lang, (text) => pushToast({ kind: 'info', text }));
+  }, [pushToast]);
+
   const dismissToast = useCallback((id: string) => setToasts((list) => list.filter((x) => x.id !== id)), []);
 
   const announce = useCallback(
@@ -120,13 +127,18 @@ function useStoreValue() {
 
   /** Applies an update and checks achievements in one step. */
   const commit = useCallback(
-    (fn: (d: AppData) => AppData, opts: { announce?: boolean } = { announce: true }): string[] => {
+    (fn: (d: AppData) => AppData, opts: { announce?: boolean; quiet?: boolean } = { announce: true }): string[] => {
       const before = playerLevel(dataRef.current).level;
       const [next, ids] = withAchievements(fn(dataRef.current), Date.now());
       dataRef.current = next;
       setData(next);
       if (opts.announce !== false) announce(ids);
       const after = playerLevel(next).level;
+      // uvoz podatkov ne prinese mRX
+      if (!opts.quiet) {
+        rxEarn(ids.length * 150 + Math.max(0, after - before) * 200);
+        if (after >= MAX_LEVEL && next.profile) rxBig('najvisja_raven');
+      }
       if (after > before && next.profile) {
         setTimeout(() => {
           sfx(playFanfare);
@@ -182,9 +194,10 @@ function useStoreValue() {
         const rate = ratePerSecond(d.profile);
         const owned = d.equipped === 'classic' || d.purchases.some((p) => p.id === d.equipped);
         const toilet = toiletById(owned ? d.equipped : 'classic');
+        const boost = takeBoost();
         commit((x) => ({
           ...x,
-          active: createSession(Date.now(), uid(), rate, d.profile!.currency, toilet.multiplier, toilet.id),
+          active: createSession(Date.now(), uid(), rate, d.profile!.currency, toilet.multiplier * boost, toilet.id),
         }));
         sfx(playStart);
       },
@@ -205,6 +218,7 @@ function useStoreValue() {
           return { session: null, achievements: [] };
         }
         sfx(playFlush);
+        rxEarn(Math.min(30, Math.floor(session.durationMs / 60_000)) * 20);
         const ids = commit((x) => ({ ...x, active: null, sessions: [...x.sessions, session] }), { announce: false });
         if (ids.length) sfx(() => setTimeout(playFanfare, 900));
         return { session, achievements: ids };
@@ -238,7 +252,7 @@ function useStoreValue() {
       importData(raw: unknown): boolean {
         if (typeof raw !== 'object' || raw === null || (raw as { version?: unknown }).version !== 1) return false;
         const clean = sanitize(raw);
-        commit(() => clean, { announce: false });
+        commit(() => clean, { announce: false, quiet: true });
         return true;
       },
       reset() {

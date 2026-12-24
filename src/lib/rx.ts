@@ -54,8 +54,8 @@ export function initRx(lang: () => Lang, say: (m: string) => void): void {
   const w = window as unknown as RxWindow;
   if (shop || !w.RXShop) return;
   w.RX_ECONOMY_APP = {
-    sl: ['mRX zaslužiš s sejami (do 30 minut na sejo), dosežki in novimi ravnmi.', 'Kovanci v denarnici so denar v igri in ostanejo v LooLootu.', 'Neon obroba je brezplačna po 7 dneh uporabe, diamantna krona po 14.', 'Za najvišjo raven dobiš 1 💎.'],
-    en: ['You earn mRX with sessions (up to 30 minutes each), achievements and new levels.', 'Wallet coins are in-game money and stay in LooLoot.', 'The neon rim is free after 7 days of use, the diamond crown after 14.', 'The top level gives you 1 💎.'],
+    sl: ['mRX zaslužiš s sejami (do 30 minut na sejo), dosežki in novimi ravnmi.', 'Kovanci v denarnici so denar v igri in ostanejo v LooLootu.', 'Neon obroba je brezplačna po 7 dneh uporabe, diamantna krona po 14.', 'Za najvišjo raven dobiš 10 💎.'],
+    en: ['You earn mRX with sessions (up to 30 minutes each), achievements and new levels.', 'Wallet coins are in-game money and stay in LooLoot.', 'The neon rim is free after 7 days of use, the diamond crown after 14.', 'The top level gives you 10 💎.'],
   };
   try {
     shop = w.RXShop.init({

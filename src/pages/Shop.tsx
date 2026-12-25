@@ -1,3 +1,4 @@
+import { Zn } from '../components/Zn';
 import { motion } from 'framer-motion';
 import { Check, Lock, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -165,8 +166,8 @@ export function Shop() {
       {rx.ready && (
         <button onClick={openRx} className="flex w-full items-center justify-between gap-3 rounded-[28px] border border-line p-4 text-left">
           <span>
-            <span className="block font-display text-lg font-bold">💎 {lang === 'sl' ? 'RAXDEV trgovina' : 'RAXDEV shop'}</span>
-            <span className="block text-sm text-muted">mRX · RX · 💎</span>
+            <span className="block font-display text-lg font-bold"><Zn t={lang === 'sl' ? '💎 RAXDEV trgovina' : '💎 RAXDEV shop'} /></span>
+            <span className="block text-sm text-muted"><Zn t="mRX · RX · 💎" /></span>
           </span>
           <span className="rounded-full bg-surface-2 px-4 py-2.5 text-sm font-bold">{lang === 'sl' ? 'Odpri' : 'Open'}</span>
         </button>

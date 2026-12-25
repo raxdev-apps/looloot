@@ -1,5 +1,5 @@
 /* LooLoot v1.0.0 service worker by RAXDEV: offline app shell + runtime caching. Hand-written, no build plugin needed. */
-const VERSION = 'looloot-v1.0.1';
+const VERSION = 'looloot-v1.0.2';
 // Paths are relative to this file, so the app works in a sub-folder (GitHub Pages).
 const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 

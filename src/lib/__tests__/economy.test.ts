@@ -108,7 +108,7 @@ describe('invites', () => {
     expect(inviteCode('Žiga Novak')).toBe('ZigaNovak');
     expect(inviteCode('🚽')).toBe('friend');
     expect(inviteCode('A'.repeat(40))).toHaveLength(20);
-    expect(inviteLink('https://raxdev-apps.github.io/looloot/#app-meter', 'Janez')).toBe('https://raxdev-apps.github.io/looloot/#invite-Janez');
+    expect(inviteLink('https://raxdevlab.com/looloot/#app-meter', 'Janez')).toBe('https://raxdevlab.com/looloot/#invite-Janez');
     expect(parseInvite('#invite-Janez')).toBe('Janez');
     expect(parseInvite('#/invite-Janez')).toBe('Janez');
     expect(parseInvite('#invite-<script>')).toBe(null);

@@ -45,7 +45,7 @@ export function Wordmark({ size = 40, sub = true }: { size?: number; sub?: boole
   );
 }
 
-export const RAXDEV_URL = 'https://raxdev-apps.github.io/';
+export const RAXDEV_URL = 'https://raxdevlab.com/';
 
 /** Silver RX monogram, identical to the one used in other RAXDEV apps. */
 export function RxLogo({ width = 64 }: { width?: number }) {

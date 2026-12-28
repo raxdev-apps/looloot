@@ -4,6 +4,6 @@
 
 A humorous app that works out how much you earn on the toilet.
 
-https://raxdev-apps.github.io/looloot/
+https://raxdevlab.com/looloot/
 
 © 2026 RAXDEV. Vse pravice pridržane. / All rights reserved.

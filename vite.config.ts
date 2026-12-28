@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   // Relative base: the build works at a domain root and in a sub-folder
-  // such as https://raxdev-apps.github.io/looloot/ without changes.
+  // such as https://raxdevlab.com/looloot/ without changes.
   base: './',
   plugins: [react(), tailwindcss()],
   server: { host: true },
